@@ -120,7 +120,7 @@ Start with the [Markov laboratory notebook](notebooks/markov_lab.ipynb). Install
 
 ## Interactive Learning Lab v2
 
-Open [docs/index.html](docs/index.html) locally in a modern browser, keeping the files in the docs directory together. No server, dependency installation or network connection is required. GitHub's file viewer displays source rather than executing HTML; GitHub Pages deployment is optional.
+Open [docs/index.html](docs/index.html) locally in a modern browser, keeping the files in the docs directory together. No server, dependency installation or network connection is required. GitHub's file viewer displays source rather than executing HTML; The Pages workflow publishes the lab after numerical checks, once the repository's Pages source is enabled for GitHub Actions. See [deployment guide](docs/deployment.md).
 
 | Live control | Educational output |
 |---|---|
