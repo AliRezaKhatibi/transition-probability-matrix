@@ -109,6 +109,8 @@ flowchart LR
 
 ## Reproducible examples
 
+Start with the [Markov laboratory notebook](notebooks/markov_lab.ipynb). Install the plotting extra with `python -m pip install -e ".[visual]"` before running it.
+
 | Example | Purpose |
 |---|---|
 | [Two-state chain](examples/two_state.py) | Exact stationary and transient behavior |
