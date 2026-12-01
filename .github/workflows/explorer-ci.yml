@@ -1,0 +1,21 @@
+name: Explorer CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/markov-lab.test.cjs
+      - run: node --check docs/lab.js
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/lab-browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: explorer-screenshots
+          path: lab-*.png
