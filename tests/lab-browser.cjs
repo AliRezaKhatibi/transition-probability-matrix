@@ -1,0 +1,46 @@
+const { chromium }=require("playwright");
+const assert=require("node:assert/strict");
+const path=require("node:path");
+const {pathToFileURL}=require("node:url");
+(async()=>{
+  const browser=await chromium.launch({headless:true});
+  try{
+    const page=await browser.newPage({viewport:{width:1440,height:1000}});
+    const errors=[];page.on("pageerror",error=>errors.push(String(error)));
+    await page.goto(pathToFileURL(path.resolve("docs/index.html")).href);
+    await page.waitForFunction(()=>document.querySelector("#ma").textContent==="1.0000");
+    await page.locator("#next").click();
+    assert.equal(await page.locator("#ma").textContent(),"0.8000");
+    assert.equal(await page.locator("#powerTitle").textContent(),"Multi-step transition P^1");
+    await page.selectOption("#preset","periodic");
+    await page.locator("#next").click();
+    assert.equal(await page.locator("#ma").textContent(),"0.0000");
+    await page.locator("#next").click();
+    assert.equal(await page.locator("#ma").textContent(),"1.0000");
+    await page.selectOption("#preset","identity");
+    assert.match(await page.locator("#facts").textContent(),/Unique stationary lawNo/);
+    await page.selectOption("#preset","absorbingA");
+    await page.locator("#next").click();
+    assert.equal(await page.locator("#ma").textContent(),"0.3000");
+    await page.locator("#theme").click();
+    assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
+    await page.locator("#mc").uncheck();
+    assert.match(await page.locator("#simerr").textContent(),/disabled/);
+    await page.locator("#reset").click();
+    await page.locator("#play").click();
+    await page.waitForFunction(()=>Number(document.querySelector("#t").value)>0);
+    await page.locator("#play").click();
+    await page.locator("#reset").click();
+    await page.locator("#y").evaluate(e=>{e.value=.25;e.dispatchEvent(new Event("input",{bubbles:true}))});
+    assert.equal(await page.locator("#x").inputValue(),"0.75");
+    assert.equal(await page.locator("#ma").textContent(),"0.7500");
+    const download=page.waitForEvent("download");
+    await page.locator("#csv").click();
+    assert.equal((await download).suggestedFilename(),"markov-trajectory.csv");
+    await page.screenshot({path:"lab-desktop.png",fullPage:true});
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.screenshot({path:"lab-mobile.png",fullPage:true});
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exit(1)});
