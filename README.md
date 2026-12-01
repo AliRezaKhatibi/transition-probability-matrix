@@ -118,7 +118,23 @@ Start with the [Markov laboratory notebook](notebooks/markov_lab.ipynb). Install
 | [Graph diffusion](examples/graph_diffusion.py) | Differentiable feature smoothing |
 | [Discrete corruption](examples/discrete_corruption.py) | Forward time-dependent categorical kernels |
 
-Open [docs/index.html](docs/index.html) locally in a browser to explore two-state dynamics with sliders, animation and a live probability chart. GitHub Pages deployment is optional and is not assumed to be configured.
+## Interactive Learning Lab v2
+
+Open [docs/index.html](docs/index.html) locally in a modern browser, keeping the files in the docs directory together. No server, dependency installation or network connection is required. GitHub's file viewer displays source rather than executing HTML; GitHub Pages deployment is optional.
+
+| Live control | Educational output |
+|---|---|
+| A → B, B → A and complementary initial masses | Animated graph, probability mass and stochastic matrix |
+| Horizon (1–200) and selected step | Exact trajectories and heatmap of the selected matrix power |
+| Play/pause, step navigation and playback speed | Explore time evolution at your own pace |
+| Eight presets plus custom parameters | Ergodic, periodic, absorbing, identity, slow-mixing, damped oscillation and stationary-start examples |
+| Monte Carlo toggle, walker count and random seed | Reproducible empirical trajectories compared to exact probabilities |
+| Light/dark theme and animation toggle | Responsive visual laboratory with reduced-motion support |
+| CSV export | Download exact and optional empirical trajectories |
+
+The dashboard reports the second eigenvalue, stationary-law uniqueness, absorbing states, irreducibility, periodicity and convergence from the chosen initial distribution. The residual chart shows the L1 fixed-point residual on a logarithmic scale. A low residual is not a general certificate of rapid mixing.
+
+Run mathematical tests with `node --test tests/markov-lab.test.cjs`. The Explorer CI workflow also exercises interactions in Chromium and saves desktop/mobile screenshots as artifacts.
 
 ## Performance engineering
 
