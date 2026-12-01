@@ -1,0 +1,12 @@
+[package]
+name = "xvarna-markov-native"
+version = "0.1.0"
+edition = "2021"
+[lib]
+name = "_xvarna_markov_native"
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+pyo3 = { version = "0.23", features = ["abi3-py310"] }
+rayon = "1.10"
+[features]
+extension-module = ["pyo3/extension-module"]
