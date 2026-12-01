@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xvarna-markov"
+version = "0.1.0"
+description = "Validated transition matrices and Markov chain computation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+[project.optional-dependencies]
+test = ["pytest>=8"]
+sparse = ["scipy>=1.10"]
+deep = ["torch>=2.2"]
+visual = ["matplotlib>=3.7"]
+[project.scripts]
+xvarna-markov = "xvarna_markov.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
