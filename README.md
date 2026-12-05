@@ -169,3 +169,7 @@ p_k_1_train.ipynb   Preserved original experiment
 Version 0.1.0 is a development milestone. Native sparse kernels, zero-copy buffers, GPU acceleration, continuous-time solvers and full generative-model training remain future work. See Actions for verification results.
 
 Developed by **XVARNA**. Original research repository by Alireza Khatibi.
+
+
+### Original 16-node notebook
+From the repository root: `python -m pip install -e ".[test,visual]"` then `python -m pip install pandas jupyter` and `jupyter notebook p_k_1_train.ipynb`. The original 40-edge graph is embedded in `examples/legacy_markov.py`; row normalization counts each self-loop once and makes isolated states absorbing. `python -m pytest -q tests/test_legacy_markov.py` checks the original stationary distribution, path/cycle graphs, isolates, and periodic nonconvergence.
