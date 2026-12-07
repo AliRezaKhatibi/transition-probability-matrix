@@ -16,7 +16,7 @@
 
 ## Overview
 
-XVARNA Markov Engine extends the original graph-based transition probability matrix experiment into a modular numerical computing toolkit. The [historical notebook](p_k_1_train.ipynb) is preserved unchanged; its external graph data is not bundled. See the [migration notes](docs/mathematics.md#legacy-notebook-migration) for differences.
+XVARNA Markov Engine extends the original graph-based transition probability matrix experiment into a modular numerical computing toolkit. The [legacy notebook](p_k_1_train.ipynb) has been updated to reproduce the original 16-node graph using the bundled `examples/legacy_markov.py` helper, without the former local edge-list path. See the [migration notes](docs/mathematics.md#legacy-notebook-migration) for differences.
 
 <img src="assets/transitions.svg" alt="Animated conceptual two-state transitions" width="100%">
 
@@ -161,7 +161,7 @@ benchmarks/        Reproducible performance harness
 examples/          Runnable application examples
 assets/            SVG diagrams and charts
 docs/              Architecture, research and browser explorer
-p_k_1_train.ipynb   Preserved original experiment
+p_k_1_train.ipynb   Reconstructed legacy experiment
 ```
 
 ## Development status
