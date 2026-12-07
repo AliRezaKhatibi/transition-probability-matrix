@@ -24,4 +24,4 @@ For nonnegative adjacency A, row-normalize to P. A zero-outdegree node needs a p
 
 ## Legacy notebook migration
 
-The original notebook is retained as historical work. It depends on a local Windows edge-list path, fixes dimensions at 16, uses degree-specific denominators that do not generally guarantee row normalization, and compares rounded iterates. Its labels also contain a duplicated state name. The new API uses explicit state indexing, normalized weights and residual checks. It does not claim to reproduce unavailable legacy graph data.
+The historical version relied on a local Windows edge-list path, fixed the dimension at 16, used degree-specific denominators and compared rounded iterates. The current notebook imports `original_graph`, `graph_transition` and `convergence_report` from `examples/legacy_markov.py`, uses generated state labels and checks row sums. The bundled 16-node graph is a reconstruction of the original experiment; it does not establish that the original external source file is available. The new API uses explicit state indexing, normalized weights and residual checks.
